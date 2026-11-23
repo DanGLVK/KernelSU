@@ -335,5 +335,9 @@ bool is_manager_apk(char *path)
 	if (check_v2_signature(path, 0x0368, "b9ee6759de4794f954883458b722b97ae6527cb7709a051db9a2348c0eea1e42"))
 		return true;
 
+	// dan2 local build (ksu-m51 release keystore, RSA-2048: cert must stay < CERT_MAX_LENGTH=1024)
+	if (check_v2_signature(path, 0x387, "3a99f90423a6169a9121567fffb4d4f2cf197461ef6c0c42468878879ae27512"))
+		return true;
+
 	return false;
 }
