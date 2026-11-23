@@ -80,6 +80,10 @@
 #include "downstream/syscall_table_common.h"
 #include "downstream/vmap_patch.h"
 
+#ifdef CONFIG_KSU_SUSFS
+#include <linux/susfs.h>
+#endif // #ifdef CONFIG_KSU_SUSFS
+
 #ifdef CONFIG_KALLSYMS
 #include "external/chibihash64.h"
 #include "downstream/kallsyms_common.h"
@@ -291,6 +295,11 @@ static int __init kernelsu_init(void)
 #endif
 
 	ksu_lsm_hook_init();
+
+#ifdef CONFIG_KSU_SUSFS
+	susfs_init();
+#endif // #ifdef CONFIG_KSU_SUSFS
+
 	return 0;
 }
 

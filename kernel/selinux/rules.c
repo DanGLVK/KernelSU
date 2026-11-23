@@ -201,6 +201,14 @@ void apply_kernelsu_rules()
 	ksu_destroy_sepolicy(old_pol);
 
 	reset_avc_cache(pol->latest_granting);
+#ifdef CONFIG_KSU_SUSFS
+	// Allow umount in zygote process without installing zygisk
+	//ksu_allow(db, "zygote", "labeledfs", "filesystem", "unmount");
+	susfs_set_priv_app_sid();
+	susfs_set_init_sid();
+	susfs_set_ksu_sid();
+	susfs_set_zygote_sid();
+#endif // #ifdef CONFIG_KSU_SUSFS
 out_unlock:
 	mutex_unlock(&selinux_state.policy_mutex);
 #else
@@ -236,6 +244,14 @@ do_stop_machine:
 out_flush:
 	smp_mb();
 	reset_avc_cache(get_latest_granting_inc());
+#ifdef CONFIG_KSU_SUSFS
+	// Allow umount in zygote process without installing zygisk
+	//ksu_allow(db, "zygote", "labeledfs", "filesystem", "unmount");
+	susfs_set_priv_app_sid();
+	susfs_set_init_sid();
+	susfs_set_ksu_sid();
+	susfs_set_zygote_sid();
+#endif // #ifdef CONFIG_KSU_SUSFS
 #endif
 }
 
